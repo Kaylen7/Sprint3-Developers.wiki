@@ -1,9 +1,11 @@
 🤓 Useful git commands to work with this project. 
 
-## Remove database from stage index
-1. Add `config/database.json` to `.gitignore`. 
-2. Run `git rm --cached config/database.json`. 
-3. `git add` changes and commit them `git commit -m ""`. 
-4. Push changes in branch to remote repo.
+## Remove database from tracked 
+ Run `git update-index --assume-unchanged config/database.json`. 
+
+Now local changes made to database won't be tracked by git. Remote will keep initial `database.json`. 
+
+## Add database to monitoring
+ Run `git update-index --no-assume-unchanged config/database.json`. 
 
 Now local changes made to database won't be tracked by git. Remote will keep initial `database.json`. 
